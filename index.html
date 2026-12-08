@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Случайный непрошеный совет на сегодня.">
+  <meta name="theme-color" content="#f5f1e9">
+  <title>noadvice — непрошеные советы</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="advice.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <span class="wordmark">noadvice<span>.</span></span>
+      <span class="edition">Непрошеные советы</span>
+    </header>
+
+    <main class="card">
+      <div class="card-top">
+        <h1>Совет, которого не просили</h1>
+        <span class="quote-mark" aria-hidden="true">«</span>
+      </div>
+      <p class="advice" id="advice" aria-live="polite" aria-atomic="true">Купи себе цветы. Повод можно придумать по дороге.</p>
+      <div class="actions">
+        <button type="button" id="next-advice" hidden>Ещё совет</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
