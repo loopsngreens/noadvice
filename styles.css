@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  color: #1d1b19;
+  background: #f5f1e9;
+  --ink: #1d1b19;
+  --paper: #f5f1e9;
+  --coral: #ff775e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.page {
+  width: min(100% - 5rem, 71rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.wordmark {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -.09em;
+  line-height: 1;
+}
+
+.wordmark span { color: #be3a28; }
+
+.edition, h1 {
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-block-size: clamp(27rem, 72vh, 34rem);
+  margin-block: clamp(2rem, 7vh, 5rem) 3rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--ink);
+  box-shadow: .55rem .55rem 0 var(--ink);
+  background: var(--coral);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+h1 { margin: 0; }
+
+.quote-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(3rem, 7vw, 5rem);
+  aspect-ratio: 1;
+  padding-bottom: .1em;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  font: 700 clamp(2rem, 5vw, 3.75rem)/1 Georgia, serif;
+  transform: rotate(-12deg);
+}
+
+.advice {
+  max-inline-size: 27ch;
+  margin: auto 0;
+  padding-block: 1.75rem 2.5rem;
+  font: 700 clamp(2.25rem, 6vw, 5rem)/1.01 Georgia, serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .7rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 99rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 1rem/1.25 Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+button[hidden] { display: none; }
+button:hover { background: var(--paper); color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+@media (max-width: 36rem) {
+  .page { width: calc(100% - 2.5rem); }
+  .masthead { padding-block: 1.25rem 1rem; }
+  .edition { text-align: right; }
+  .card { min-block-size: clamp(25rem, 68vh, 29rem); box-shadow: .35rem .35rem 0 var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
